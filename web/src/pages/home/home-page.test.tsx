@@ -56,11 +56,13 @@ function rowOf(label: RegExp, status: RegExp): HTMLElement {
 }
 
 describe('HomePage hero', () => {
-  it('leads with proof-of-reserves for loan books as the only h1', async () => {
+  it('leads with every loan checked against the borrower’s bank as the only h1', async () => {
     await renderHome();
     const h1s = screen.getAllByRole('heading', { level: 1 });
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]).toHaveTextContent('Proof-of-reserves for loan books.');
+    expect(h1s[0]).toHaveTextContent(
+      'Every loan, checked against the borrower’s own bank account.',
+    );
   });
 
   it('links the demo CTA to /borrow and the second CTA to #solution', async () => {
