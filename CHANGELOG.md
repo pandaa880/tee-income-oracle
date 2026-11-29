@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.9](https://github.com/pandaa880/tee-income-oracle/compare/v0.5.8...v0.5.9) (2026-11-29)
+
+
+### Bug Fixes
+
+* **web:** retitle the landing as every loan checked against the borrower's bank ([#92](https://github.com/pandaa880/tee-income-oracle/issues/92)) ([b2bc4de](https://github.com/pandaa880/tee-income-oracle/commit/b2bc4de443caad555a943247fe2fe56c5276abb6))
+
 ## [0.5.8](https://github.com/pandaa880/tee-income-oracle/compare/v0.5.7...v0.5.8) (2026-11-20)
 
 
