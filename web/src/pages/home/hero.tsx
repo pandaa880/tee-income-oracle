@@ -11,8 +11,9 @@ export type HeroProps = {
 };
 
 /**
- * The category line: proof-of-reserves, applied to a lender's loan book. A full-width sheet
- * band; the simulated pool card sits in the right two-fifths.
+ * The category line: every loan in the book checked against the borrower's own bank account.
+ * It names the check and nothing more: no reserves, no underwriting, no bank signature. A
+ * full-width sheet band; the simulated pool card sits in the right two-fifths.
  */
 export function Hero({ ctaDisabledReason, live }: HeroProps) {
   return (
@@ -24,11 +25,11 @@ export function Hero({ ctaDisabledReason, live }: HeroProps) {
             {live ? 'Live on Solana devnet' : 'On Solana devnet'}
           </Badge>
           <h1 className="font-display text-2xl leading-tight text-balance md:text-3xl">
-            Proof-of-reserves for loan books.
+            Every loan, checked against the borrower’s own bank account.
           </h1>
           <p className="max-w-prose text-lg text-muted-foreground">
-            Each loan is checked against the borrower’s own bank account, with consent, and carries
-            a receipt the funder can check itself. No spreadsheet to take on trust.
+            Each check runs with the borrower’s consent, blind in an enclave, and leaves a receipt
+            the funder can verify itself. No spreadsheet to take on trust.
           </p>
           <div className="flex flex-wrap items-start gap-3">
             <div className="flex flex-col items-start gap-2">
