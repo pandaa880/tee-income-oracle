@@ -19,8 +19,9 @@ speaks the real ReBIT protocol with test keys: simulated bank, real protocol.
 
 ## Try it
 
-- **Live demo:** https://tee-income-oracle-web.vercel.app. Get a tier with a
-  demo wallet, then borrow and repay against it.
+- **The hosted demo ended in December 2026**, so you can't get a new tier
+  online. The checks below still work on tiers issued while it ran, though
+  those tiers may show as expired.
 - **Check a tier in the browser:**
   https://tee-income-oracle-web.vercel.app/verify?wallet=B8W78h32PVRXDAqiMASiwuLmUb9AXqn5gr93RaD8pyzD
   runs the verifier's seven checks from public data. It passed 7 of 7 on
@@ -150,17 +151,17 @@ devnet.
 | `verifier` | Checks a wallet's tier from public data alone, in seven checks: the SAS attestation, the registry entry it names, and the archived Nitro attestation document ([`docs/VERIFY.md`](docs/VERIFY.md)). | The real devnet documents, and the real programs on surfpool | Node, browser, CLI |
 | `web` | Landing page; borrower flow (demo wallet, consent, live stages, tier read back from chain); loan page that borrows and repays on both pools through the sponsored relay; loan book per pool; verify page. Checks everything the gateway reports against the chain before showing it. | Page tests on a fake devnet | Vercel |
 
-**On devnet now:** both programs, the enclave on Marlin Oyster, the gateway
-and sandbox bank on Azure Container Apps, and the web app on Vercel. The
-enclave's image id is in [`deployments/devnet.json`](deployments/devnet.json),
+**On devnet now:** both programs, and the web app on Vercel, where the verify
+page still works. The hosted enclave (Marlin Oyster) and gateway (Azure
+Container Apps) ran until December 2026. The enclave's image id is in [`deployments/devnet.json`](deployments/devnet.json),
 and anyone can rebuild the image from this repo.
 
-The headless end-to-end run passes on devnet:
+The headless end-to-end run passed on devnet while the demo was hosted:
 
-- Tiers A, B and C are attested on chain.
-- REJECT leaves nothing on chain.
-- Tier A borrows and repays.
-- All of the above still pass after an enclave restart with a new key.
+- Tiers A, B and C were attested on chain.
+- REJECT left nothing on chain.
+- Tier A borrowed and repaid.
+- All of the above still passed after an enclave restart with a new key.
 
 [`docs/DEPLOY.md`](docs/DEPLOY.md) explains the deployment.
 
@@ -179,7 +180,7 @@ Everything else is outside the trust boundary.
 | [`gateway/`](gateway/README.md) | Node/TS. Runs sessions, relays signed bytes, pays Solana fees, and sponsors the demo pool's borrow and repay after a shape check. |
 | [`sandbox-bank/`](sandbox-bank/README.md) | Node/TS mock FIP + AA that speaks ReBIT with test keys. Also generates the test vectors. |
 | [`verifier/`](verifier/README.md) | TypeScript library and CLI. Checks a tier end to end from public data. |
-| [`ops/`](ops/README.md) | TypeScript admin scripts for a cluster, plus a read-only devnet health monitor that a GitHub workflow runs every 30 minutes. |
+| [`ops/`](ops/README.md) | TypeScript admin scripts for a cluster, plus a read-only devnet health monitor for a hosted demo. |
 | [`web/`](web/README.md) | Vite + React single-page app on `packages/ui`: borrower flow, loan book, verify page. |
 | [`packages/ui/`](packages/ui/README.md) | `@tio/ui`: React UI package for `web`. Design tokens (light and dark), shadcn/Radix primitives, ledger patterns. |
 | `packages/encoding/` | `@tio/encoding`: strict hex, base64 and base64url encodings shared by the TypeScript code. |
